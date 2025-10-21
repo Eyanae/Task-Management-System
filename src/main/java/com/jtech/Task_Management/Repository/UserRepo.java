@@ -1,0 +1,13 @@
+package com.jtech.Task_Management.Repository;
+
+import com.jtech.Task_Management.Model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UserRepo extends JpaRepository<User, Long> {
+    boolean existsByEmail(String email);
+    boolean existsByPhone(String phone);
+
+    Optional<User> findByEmail(String email);
+}
